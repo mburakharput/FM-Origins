@@ -17,6 +17,10 @@
   <img src="https://img.shields.io/badge/License-MIT-indigo" alt="MIT License" />
 </p>
 
+<p align="center">
+  <a href="README.md"><strong>Türkçe</strong></a> · <a href="README.en.md">English</a>
+</p>
+
 ---
 
 **Kaynak sürüm:** `1.8.0` (`Directory.Build.props`)  
