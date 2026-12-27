@@ -28,7 +28,7 @@
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.5" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.5" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.2.5" />
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.13" />
     <!-- Security updates for transitive dependencies flagged by NuGetAudit -->
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.11" />
