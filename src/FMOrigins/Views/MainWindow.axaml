@@ -35,6 +35,8 @@
                       CornerRadius="6" Padding="10,5" VerticalAlignment="Center" IsVisible="{Binding !IsFm26Running}">
                 <TextBlock Text="{Binding LiveStatusBadge}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource LiveOffFg}" />
               </Border>
+              <ComboBox ItemsSource="{Binding GameVersions}" SelectedItem="{Binding SelectedGameVersion}" Width="82"
+                        ToolTip.Tip="Hedef Football Manager sürümü (FM26 / FM27)" />
               <ComboBox ItemsSource="{Binding PlatformOptions}" SelectedItem="{Binding SelectedPlatformOption}" Width="148">
                 <ComboBox.ItemTemplate>
                   <DataTemplate x:DataType="m:PlatformOption">

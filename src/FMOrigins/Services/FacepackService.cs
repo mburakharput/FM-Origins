@@ -10,14 +10,26 @@ public sealed class FacepackService
 {
     private static readonly string[] Extensions = [".png", ".jpg", ".jpeg", ".webp"];
     private static readonly string[] NamePrefixes = ["face_", "", "iconface_"];
-    private readonly string _graphicsDir;
+    private string _graphicsDir;
     private readonly Dictionary<string, string?> _lookupCache = new(StringComparer.Ordinal);
     private List<string>? _faceDirs;
 
-    public FacepackService(string? graphicsDir = null)
+    public FacepackService(string? graphicsDir = null, string gameVersion = "FM26")
     {
         var docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-        _graphicsDir = graphicsDir ?? Path.Combine(docs, "Sports Interactive", "Football Manager 26", "graphics");
+        _graphicsDir = graphicsDir ?? Path.Combine(docs, "Sports Interactive", Fm26BridgeService.GameFolderName(gameVersion), "graphics");
+    }
+
+    public void SetGameVersion(string gameVersion)
+    {
+        var docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+        var next = Path.Combine(docs, "Sports Interactive", Fm26BridgeService.GameFolderName(gameVersion), "graphics");
+        if (!string.Equals(_graphicsDir, next, StringComparison.OrdinalIgnoreCase))
+        {
+            _graphicsDir = next;
+            _lookupCache.Clear();
+            _faceDirs = null;
+        }
     }
 
     private List<string> GetCandidateFaceDirs()

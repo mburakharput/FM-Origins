@@ -236,7 +236,7 @@ public partial class MainWindow : Window
             });
             if (file is not null)
             {
-                var count = Fm26BridgeService.ExportFm26Xml(Vm.Storage, file.Path.LocalPath);
+                var count = Fm26BridgeService.ExportFm26Xml(Vm.Storage, file.Path.LocalPath, gameVersion: Vm.SelectedGameVersion);
                 Vm.RefreshQueueAndAudit();
                 Vm.StatusMessage = $"{count} onaylı işlem FM26 XML dosyasına yazıldı.";
             }
@@ -517,7 +517,7 @@ public partial class MainWindow : Window
     {
         try
         {
-            var (path, count) = Fm26BridgeService.ExportToEditorDataFolder(Vm.Storage);
+            var (path, count) = Fm26BridgeService.ExportToEditorDataFolder(Vm.Storage, gameVersion: Vm.SelectedGameVersion);
             Vm.RefreshQueueAndAudit();
             Vm.RefreshQueueBanner();
             Vm.StatusMessage = $"{count} onaylı işlem doğrudan FM26 'editor data' klasörüne kaydedildi: {path}";
@@ -532,7 +532,7 @@ public partial class MainWindow : Window
     {
         try
         {
-            var dir = Fm26BridgeService.DefaultEditorDataDir();
+            var dir = Fm26BridgeService.DefaultEditorDataDir(Vm.SelectedGameVersion);
             Directory.CreateDirectory(dir);
             Process.Start(new ProcessStartInfo(dir) { UseShellExecute = true });
         }
@@ -544,7 +544,7 @@ public partial class MainWindow : Window
 
     private void OnOpenPreGameEditorClick(object? sender, RoutedEventArgs e)
     {
-        var exe = Fm26BridgeService.FindPreGameEditorExe(Vm.SelectedPlatform);
+        var exe = Fm26BridgeService.FindPreGameEditorExe(Vm.SelectedPlatform, Vm.SelectedGameVersion);
         if (exe is null)
         {
             Vm.StatusMessage = $"{Vm.SelectedPlatform} için FM26 Pre-Game Editor bulunamadı.";

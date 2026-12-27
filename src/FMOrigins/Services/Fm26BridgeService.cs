@@ -41,34 +41,43 @@ public static class Fm26BridgeService
         ["arjantin"] = 1649
     };
 
-    public static string DefaultEditorDataDir()
+    public static string[] SupportedGameVersions { get; } = ["FM26", "FM27"];
+
+    public static string GameFolderName(string gameVersion) =>
+        string.Equals(gameVersion, "FM27", StringComparison.OrdinalIgnoreCase)
+            ? "Football Manager 27"
+            : "Football Manager 26";
+
+    public static string DefaultEditorDataDir(string gameVersion = "FM26")
     {
         var docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-        return Path.Combine(docs, "Sports Interactive", "Football Manager 26", "editor data");
+        return Path.Combine(docs, "Sports Interactive", GameFolderName(gameVersion), "editor data");
     }
 
-    public static PlatformPathInfo DetectPlatformPaths(string platform = "Epic Games")
+    public static PlatformPathInfo DetectPlatformPaths(string platform = "Epic Games", string gameVersion = "FM26")
     {
-        var editorDir = DefaultEditorDataDir();
+        var folder = GameFolderName(gameVersion);
+        var compact = folder.Replace(" ", "");
+        var editorDir = DefaultEditorDataDir(gameVersion);
         var candidates = platform switch
         {
             "Steam" => new[]
             {
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Steam", "steamapps", "common", "Football Manager 26"),
-                @"D:\SteamLibrary\steamapps\common\Football Manager 26",
-                @"E:\SteamLibrary\steamapps\common\Football Manager 26"
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Steam", "steamapps", "common", folder),
+                $@"D:\SteamLibrary\steamapps\common\{folder}",
+                $@"E:\SteamLibrary\steamapps\common\{folder}"
             },
             "Game Pass" => new[]
             {
-                @"C:\XboxGames\Football Manager 26\Content",
-                @"D:\XboxGames\Football Manager 26\Content",
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "WindowsApps", "SportsInteractive.FootballManager26")
+                $@"C:\XboxGames\{folder}\Content",
+                $@"D:\XboxGames\{folder}\Content",
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "WindowsApps", $"SportsInteractive.{compact}")
             },
             _ => new[]
             {
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Epic Games", "FootballManager26"),
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Epic Games", "Football Manager 26"),
-                @"D:\Epic Games\FootballManager26"
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Epic Games", compact),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Epic Games", folder),
+                $@"D:\Epic Games\{compact}"
             }
         };
 
@@ -76,25 +85,27 @@ public static class Fm26BridgeService
         return new PlatformPathInfo(platform, editorDir, Directory.Exists(editorDir), gameDir, gameDir is not null);
     }
 
-    public static string? FindPreGameEditorExe(string platform = "Epic Games")
+    public static string? FindPreGameEditorExe(string platform = "Epic Games", string gameVersion = "FM26")
     {
+        var folder = GameFolderName(gameVersion);
+        var tag = string.Equals(gameVersion, "FM27", StringComparison.OrdinalIgnoreCase) ? "FM27" : "FM26";
         var candidates = platform switch
         {
             "Epic Games" => new[]
             {
-                @"D:\Epic Games\FM26PreGameEditor\editor.exe",
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Epic Games", "FM26PreGameEditor", "editor.exe"),
-                @"D:\Epic Games\Football Manager 26 Editor\editor.exe"
+                $@"D:\Epic Games\{tag}PreGameEditor\editor.exe",
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Epic Games", $"{tag}PreGameEditor", "editor.exe"),
+                $@"D:\Epic Games\{folder} Editor\editor.exe"
             },
             "Steam" => new[]
             {
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Steam", "steamapps", "common", "Football Manager 26 Editor", "editor.exe"),
-                @"D:\SteamLibrary\steamapps\common\Football Manager 26 Editor\editor.exe"
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Steam", "steamapps", "common", $"{folder} Editor", "editor.exe"),
+                $@"D:\SteamLibrary\steamapps\common\{folder} Editor\editor.exe"
             },
             _ => new[]
             {
-                @"D:\Epic Games\FM26PreGameEditor\editor.exe",
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Steam", "steamapps", "common", "Football Manager 26 Editor", "editor.exe")
+                $@"D:\Epic Games\{tag}PreGameEditor\editor.exe",
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Steam", "steamapps", "common", $"{folder} Editor", "editor.exe")
             }
         };
         return candidates.FirstOrDefault(File.Exists);
@@ -102,13 +113,15 @@ public static class Fm26BridgeService
 
     public static (string Path, int Count) ExportToEditorDataFolder(
         StorageService storage,
-        string fileName = "fm26_koken_ek_uyruklar.xml",
-        bool includeTeam = true)
+        string? fileName = null,
+        bool includeTeam = true,
+        string gameVersion = "FM26")
     {
-        var dir = DefaultEditorDataDir();
+        var tag = string.Equals(gameVersion, "FM27", StringComparison.OrdinalIgnoreCase) ? "fm27" : "fm26";
+        var dir = DefaultEditorDataDir(gameVersion);
         Directory.CreateDirectory(dir);
-        var fullPath = Path.Combine(dir, fileName);
-        var count = ExportFm26Xml(storage, fullPath, includeTeam);
+        var fullPath = Path.Combine(dir, fileName ?? $"{tag}_origins_ek_uyruklar.xml");
+        var count = ExportFm26Xml(storage, fullPath, includeTeam, gameVersion);
         return (fullPath, count);
     }
 
@@ -177,10 +190,11 @@ public static class Fm26BridgeService
         return inserted;
     }
 
-    public static int ExportFm26Xml(StorageService storage, string outputPath, bool includeTeam = true)
+    public static int ExportFm26Xml(StorageService storage, string outputPath, bool includeTeam = true, string gameVersion = "FM26")
     {
         if (!outputPath.EndsWith(".xml", StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("FM26 Editor dışa aktarımı için .xml uzantısı gerekli.");
+            throw new ArgumentException("FM Editor dışa aktarımı için .xml uzantısı gerekli.");
+        var normalizedVersion = string.Equals(gameVersion, "FM27", StringComparison.OrdinalIgnoreCase) ? "FM27" : "FM26";
 
         var additions = storage.GetApprovedAdditions(includeTeam);
         var dbChanges = new XElement("list", new XAttribute("id", "db_changes"));
@@ -223,7 +237,7 @@ public static class Fm26BridgeService
             new XDeclaration("1.0", "utf-8", null),
             new XElement("record",
                 new XElement("integer", new XAttribute("id", "version"), new XAttribute("value", "3130")),
-                new XElement("string", new XAttribute("id", "game_version"), new XAttribute("value", "FM26")),
+                new XElement("string", new XAttribute("id", "game_version"), new XAttribute("value", normalizedVersion)),
                 new XElement("string", new XAttribute("id", "generated_by"), new XAttribute("value", "FM Origins")),
                 new XElement("string", new XAttribute("id", "generated_at"), new XAttribute("value", DateTime.UtcNow.ToString("O"))),
                 dbChanges));

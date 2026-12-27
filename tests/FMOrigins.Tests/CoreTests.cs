@@ -341,4 +341,20 @@ public sealed class CoreTests : IDisposable
         Assert.Equal(9, storage.ClearPlayers());
         Assert.Equal(0, storage.GetTotalPlayerCount());
     }
+
+    [Fact]
+    public void GameVersion_SupportsFm26AndFm27PathsAndXml()
+    {
+        Assert.Contains("Football Manager 26", Fm26BridgeService.DefaultEditorDataDir("FM26"));
+        Assert.Contains("Football Manager 27", Fm26BridgeService.DefaultEditorDataDir("FM27"));
+
+        var storage = new StorageService(_dbPath);
+        Assert.Equal(9, storage.ImportSamplePlayers());
+        storage.QuickApprove("900000001", "Vatandaşlık", "Türkiye", "https://example.org/tr", "FM27 Test");
+
+        var xml27 = Path.Combine(_tempDir, "fm27.xml");
+        Assert.Equal(1, Fm26BridgeService.ExportFm26Xml(storage, xml27, gameVersion: "FM27"));
+        var xdoc = XDocument.Load(xml27);
+        Assert.Contains(xdoc.Descendants("string"), e => e.Attribute("id")?.Value == "game_version" && e.Attribute("value")?.Value == "FM27");
+    }
 }
