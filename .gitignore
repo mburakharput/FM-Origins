@@ -6,4 +6,5 @@ obj/
 *.sqlite3-wal
 *.sqlite3-shm
 publish-out/
+dist/
 installer/Output/

@@ -64,8 +64,8 @@ dotnet test FMOrigins.sln
 # Uygulamayı geliştirme modunda başlatın
 dotnet run --project src\FMOrigins\FMOrigins.csproj
 
-# Tek dosya Release EXE (Windows x64) derleyin
-powershell -ExecutionPolicy Bypass -File .\scripts\publish-win-x64.ps1
+# Tek dosya Release EXE (Windows x64) + test + SHA256 üretin
+powershell -ExecutionPolicy Bypass -File .\build-windows.ps1 -Version "1.8.0"
 ```
 
 ---

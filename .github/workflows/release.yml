@@ -8,29 +8,37 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: fm-origins-release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   publish-windows:
     runs-on: windows-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
-      - name: Restore & Test
+      - name: Build, test and publish win-x64
+        shell: pwsh
+        env:
+          TAG_NAME: ${{ github.ref_name }}
         run: |
-          dotnet restore FMOrigins.sln
-          dotnet test FMOrigins.sln -c Release --no-restore
-      - name: Publish win-x64 Single-File
-        run: pwsh -File scripts/publish-win-x64.ps1
+          $ver = $env:TAG_NAME.TrimStart('v')
+          ./build-windows.ps1 -Version $ver
       - name: Package ZIP
-        run: Compress-Archive -Path publish-out/win-x64/* -DestinationPath FM-Koken-Editoru-win-x64.zip -Force
-      - name: Generate SHA256 Checksum
+        shell: pwsh
         run: |
-          $hash = (Get-FileHash FM-Koken-Editoru-win-x64.zip -Algorithm SHA256).Hash
-          "$hash  FM-Koken-Editoru-win-x64.zip" | Out-File -Encoding ascii SHA256SUMS.txt
+          Compress-Archive -Path dist/* -DestinationPath FM-Origins-win-x64.zip -Force
+          $hash = (Get-FileHash -LiteralPath FM-Origins-win-x64.zip -Algorithm SHA256).Hash
+          "$hash  FM-Origins-win-x64.zip" | Out-File -LiteralPath SHA256SUMS.txt -Encoding ascii
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            FM-Koken-Editoru-win-x64.zip
+            FM-Origins-win-x64.zip
             SHA256SUMS.txt

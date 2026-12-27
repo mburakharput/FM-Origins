@@ -1,0 +1,45 @@
+name: FM Origins | Windows application build
+
+# Manual candidate build. Publishing is handled separately via version tags (release.yml).
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Three-part Windows application version (e.g. 1.8.0)'
+        required: true
+        default: '1.8.0'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fm-origins-windows-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build and test Windows application
+        shell: pwsh
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+        run: ./build-windows.ps1 -Version $env:REQUESTED_VERSION
+      - name: Upload Windows x64 build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FM-Origins-${{ inputs.version }}-Windows-x64
+          path: |
+            dist/
+          if-no-files-found: error
+          retention-days: 14

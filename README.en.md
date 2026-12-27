@@ -64,8 +64,8 @@ dotnet test FMOrigins.sln
 # Run in development mode
 dotnet run --project src\FMOrigins\FMOrigins.csproj
 
-# Publish single-file Windows x64 Release EXE
-powershell -ExecutionPolicy Bypass -File .\scripts\publish-win-x64.ps1
+# Build, test and publish single-file Windows x64 Release EXE + SHA256
+powershell -ExecutionPolicy Bypass -File .\build-windows.ps1 -Version "1.8.0"
 ```
 
 ---
