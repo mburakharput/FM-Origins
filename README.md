@@ -26,7 +26,7 @@
 **Kaynak sürüm:** `1.8.0` (`Directory.Build.props`)  
 **Platform:** Windows x64, .NET 8, Avalonia UI 11  
 **Uygulama adı:** FM Origins *(eski adıyla FM Köken Editörü)*  
-**Kaynak depo:** https://github.com/mburakharput/fm-origins  
+**Kaynak depo:** https://github.com/mburakharput/FM-Origins  
 
 ---
 
@@ -54,8 +54,8 @@
 > **Gereksinimler:** Windows x64, `.NET 8 SDK`. *(Kurulum paketi için isteğe bağlı Inno Setup 6.)*
 
 ```powershell
-git clone https://github.com/mburakharput/fm-origins.git
-cd fm-origins
+git clone https://github.com/mburakharput/FM-Origins.git
+cd FM-Origins
 
 # Bağımlılıkları geri yükleyin ve testleri çalıştırın
 dotnet restore FMOrigins.sln
@@ -73,7 +73,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\publish-win-x64.ps1
 ## Proje Yapısı
 
 ```text
-fm-origins/
+FM-Origins/
 ├── src/FMOrigins/          # .NET 8 + Avalonia UI 11 masaüstü uygulaması
 │   ├── Assets/                  # Uygulama logosu ve çok çözünürlüklü simge
 │   ├── Models/                  # Oyuncu, kanıt, inceleme ve platform modelleri

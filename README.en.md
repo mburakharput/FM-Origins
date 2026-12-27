@@ -26,7 +26,7 @@
 **Source version:** `1.8.0` (`Directory.Build.props`)  
 **Platform:** Windows x64, .NET 8, Avalonia UI 11  
 **App name:** FM Origins *(formerly FM Köken Editörü)*  
-**Repository:** https://github.com/mburakharput/fm-origins  
+**Repository:** https://github.com/mburakharput/FM-Origins  
 
 ---
 
@@ -54,8 +54,8 @@
 > **Requirements:** Windows x64, `.NET 8 SDK`. *(Optional: Inno Setup 6 for installer builds.)*
 
 ```powershell
-git clone https://github.com/mburakharput/fm-origins.git
-cd fm-origins
+git clone https://github.com/mburakharput/FM-Origins.git
+cd FM-Origins
 
 # Restore dependencies and run unit tests
 dotnet restore FMOrigins.sln
@@ -73,7 +73,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\publish-win-x64.ps1
 ## Project Structure
 
 ```text
-fm-origins/
+FM-Origins/
 ├── src/FMOrigins/          # .NET 8 + Avalonia UI 11 desktop application
 │   ├── Assets/                  # App logo and multi-resolution icon
 │   ├── Models/                  # Player, evidence, review & platform models
