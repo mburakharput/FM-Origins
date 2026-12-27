@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Restore & Test
+        run: |
+          dotnet restore FMKokenEditoru.sln
+          dotnet test FMKokenEditoru.sln -c Release --no-restore
+      - name: Publish win-x64 Single-File
+        run: pwsh -File scripts/publish-win-x64.ps1
+      - name: Package ZIP
+        run: Compress-Archive -Path publish-out/win-x64/* -DestinationPath FM-Koken-Editoru-win-x64.zip -Force
+      - name: Generate SHA256 Checksum
+        run: |
+          $hash = (Get-FileHash FM-Koken-Editoru-win-x64.zip -Algorithm SHA256).Hash
+          "$hash  FM-Koken-Editoru-win-x64.zip" | Out-File -Encoding ascii SHA256SUMS.txt
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            FM-Koken-Editoru-win-x64.zip
+            SHA256SUMS.txt

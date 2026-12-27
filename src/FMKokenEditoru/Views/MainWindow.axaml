@@ -1,0 +1,445 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:FMKokenEditoru.ViewModels"
+        xmlns:m="using:FMKokenEditoru.Models"
+        x:Class="FMKokenEditoru.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="FM Origins"
+        Icon="/Assets/app-icon.ico"
+        DragDrop.AllowDrop="True"
+        Width="1360" Height="850"
+        MinWidth="1020" MinHeight="700">
+
+  <DockPanel>
+    <!-- Top FM26 Header Bar (Responsive 2-row layout, zero clipping) -->
+    <StackPanel DockPanel.Dock="Top">
+      <Border Background="{DynamicResource HeaderBg}" Padding="20,10,20,10">
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" Margin="0,0,12,0">
+              <Image Source="/Assets/app-logo.png" Width="38" Height="38" Stretch="Uniform"
+                     RenderOptions.BitmapInterpolationMode="HighQuality" VerticalAlignment="Center" />
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="FM Origins" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" />
+                <TextBlock Text="Çift Vatandaşlık · Köken Keşfi · Millî Takım Yönetimi"
+                           FontSize="11" Foreground="{DynamicResource TextMuted}" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <Border Background="{DynamicResource LiveOnBg}" BorderBrush="{DynamicResource LiveOnBorder}" BorderThickness="1"
+                      CornerRadius="6" Padding="10,5" VerticalAlignment="Center" IsVisible="{Binding IsFm26Running}">
+                <TextBlock Text="{Binding LiveStatusBadge}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource LiveOnFg}" />
+              </Border>
+              <Border Background="{DynamicResource LiveOffBg}" BorderBrush="{DynamicResource LiveOffBorder}" BorderThickness="1"
+                      CornerRadius="6" Padding="10,5" VerticalAlignment="Center" IsVisible="{Binding !IsFm26Running}">
+                <TextBlock Text="{Binding LiveStatusBadge}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource LiveOffFg}" />
+              </Border>
+              <ComboBox ItemsSource="{Binding PlatformOptions}" SelectedItem="{Binding SelectedPlatformOption}" Width="148">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="m:PlatformOption">
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                      <Panel Width="18" Height="18" VerticalAlignment="Center">
+                        <Path Data="{Binding IconGeometry}" Width="18" Height="18" Stretch="Uniform"
+                              UseLayoutRounding="True" Fill="{DynamicResource SteamLogoBrush}" IsVisible="{Binding IsSteam}" />
+                        <Path Data="{Binding IconGeometry}" Width="18" Height="18" Stretch="Uniform"
+                              UseLayoutRounding="True" Fill="{DynamicResource EpicLogoBrush}" IsVisible="{Binding IsEpic}" />
+                        <Path Data="{Binding IconGeometry}" Width="18" Height="18" Stretch="Uniform"
+                              UseLayoutRounding="True" Fill="{DynamicResource XboxLogoBrush}" IsVisible="{Binding IsXbox}" />
+                      </Panel>
+                      <TextBlock Text="{Binding Name}" FontSize="12" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <Button Content="{Binding ThemeButtonLabel}" Classes="ghost" Padding="10,5" FontSize="12" Click="OnToggleThemeClick" />
+            </StackPanel>
+          </Grid>
+
+          <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left">
+            <Button Content="CSV İçe Al" Classes="accent" Margin="0,0,6,0" Padding="10,5" FontSize="12" Click="OnImportCsvClick" />
+            <Button Content="XML İçe Al" Classes="ghost" Margin="0,0,6,0" Padding="10,5" FontSize="12" Click="OnImportXmlClick" />
+            <Button Content="Yeni Proje" Classes="ghost" Margin="0,0,6,0" Padding="10,5" FontSize="12" Click="OnNewProjectClick" />
+            <Button Content="Proje Aç" Classes="ghost" Margin="0,0,6,0" Padding="10,5" FontSize="12" Click="OnOpenProjectClick" />
+            <Button Content="Yedek Al" Classes="ghost" Margin="0,0,6,0" Padding="10,5" FontSize="12" Click="OnBackupClick" />
+            <Button Content="JSON Plan" Classes="ghost" Margin="0,0,6,0" Padding="10,5" FontSize="12" Click="OnExportJsonClick" />
+            <Button Content="FM26 XML" Classes="success" Margin="0,0,6,0" Padding="10,5" FontSize="12" Click="OnExportXmlClick" />
+            <Button Content="Dosyayı Kaldır" Classes="danger" Padding="10,5" FontSize="12" Click="OnClearLoadedDataClick"
+                    ToolTip.Tip="Yüklenen oyuncu listesini temizler (yeni CSV/XML yüklemek için)" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+      <Border Height="2" Background="{DynamicResource AccentBg}" />
+    </StackPanel>
+
+    <!-- Bottom Status Bar -->
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource HeaderBg}"
+            BorderBrush="{DynamicResource DividerLine}" BorderThickness="0,1,0,0" Padding="20,8">
+      <DockPanel>
+        <ProgressBar DockPanel.Dock="Right" Width="190" Height="6" IsIndeterminate="True"
+                     IsVisible="{Binding IsBusy}" Foreground="{DynamicResource AccentBg}" VerticalAlignment="Center" Margin="12,0,0,0" />
+        <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource TextMuted}" FontSize="12" VerticalAlignment="Center" />
+      </DockPanel>
+    </Border>
+
+    <!-- Main Content Area -->
+    <Grid RowDefinitions="Auto,*" Margin="20,14,20,10">
+      <!-- KPI Cards Row -->
+      <Grid Grid.Row="0" ColumnDefinitions="*,*,*,*" Margin="0,0,0,12">
+        <Border Grid.Column="0" Classes="card" Margin="0,0,8,0" ClipToBounds="True">
+          <DockPanel>
+            <Border DockPanel.Dock="Left" Width="4" Background="{DynamicResource AccentBg}" />
+            <StackPanel Margin="14,10">
+              <TextBlock Text="TOPLAM OYUNCU" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMuted}" />
+              <TextBlock Text="{Binding KpiPlayers}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1" Classes="card" Margin="4,0" ClipToBounds="True">
+          <DockPanel>
+            <Border DockPanel.Dock="Left" Width="4" Background="#F59E0B" />
+            <StackPanel Margin="14,10">
+              <TextBlock Text="OLASI KÖKEN ADAYI" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMuted}" />
+              <TextBlock Text="{Binding KpiCandidates}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource KpiAmberFg}" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+
+        <Border Grid.Column="2" Classes="card" Margin="4,0" ClipToBounds="True">
+          <DockPanel>
+            <Border DockPanel.Dock="Left" Width="4" Background="#38BDF8" />
+            <StackPanel Margin="14,10">
+              <TextBlock Text="İNCELEME BEKLEYEN" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMuted}" />
+              <TextBlock Text="{Binding KpiPending}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+
+        <Border Grid.Column="3" Classes="card" Margin="8,0,0,0" ClipToBounds="True">
+          <DockPanel>
+            <Border DockPanel.Dock="Left" Width="4" Background="{DynamicResource SuccessBg}" />
+            <StackPanel Margin="14,10">
+              <TextBlock Text="ONAYLI FM26 KUYRUĞU" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMuted}" />
+              <TextBlock Text="{Binding KpiApproved}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource KpiGreenFg}" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+      </Grid>
+
+      <!-- Tabs -->
+      <TabControl Grid.Row="1">
+        <!-- Tab 1: Oyuncular -->
+        <TabItem Header="Oyuncular">
+          <Grid RowDefinitions="Auto,Auto,*" Margin="0,8,0,0">
+            <Border Grid.Row="0" Classes="card" Padding="12,8" Margin="0,0,0,8">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding PlayerCountLabel}" Foreground="{DynamicResource TextMuted}"
+                           FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0" />
+                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBlock Text="Ara:" VerticalAlignment="Center" Foreground="{DynamicResource TextMuted}" Margin="0,0,6,0" />
+                  <Grid Width="220" Margin="0,0,8,0">
+                    <TextBox x:Name="SearchBox" Text="{Binding SearchText}" Padding="8,5,28,5"
+                             Watermark="Oyuncu adı, FM UID veya ülke... (Ctrl+F)"
+                             KeyDown="OnSearchKeyDown" />
+                    <Button Content="×" IsVisible="{Binding HasSearchText}"
+                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                            Margin="0,0,4,0" Padding="5,1" FontSize="14" FontWeight="Bold"
+                            Background="Transparent" BorderThickness="0"
+                            Foreground="{DynamicResource TextMuted}"
+                            ToolTip.Tip="Aramayı temizle"
+                            Click="OnClearSearchClick" />
+                  </Grid>
+                  <ComboBox ItemsSource="{Binding PlayerModes}" SelectedItem="{Binding SelectedPlayerMode}"
+                            Width="170" Margin="0,0,8,0" />
+                  <ComboBox ItemsSource="{Binding PlayerOrigins}" SelectedItem="{Binding SelectedPlayerOrigin}"
+                            Width="150" Margin="0,0,8,0"
+                            ToolTip.Tip="Gerçek oyuncular ile Newgen/Regen (yapay) oyuncuları ayırır (CSV'de Regen/Newgen sütunu varsa)" />
+                  <ComboBox ItemsSource="{Binding CountryFilters}" SelectedItem="{Binding SelectedCountryFilter}"
+                            Width="140" Margin="0,0,8,0" />
+                  <Button Content="Filtrele" Classes="accent" Margin="0,0,6,0" Click="OnFilterClick" />
+                  <Button Content="Temizle" Classes="ghost" Click="OnClearFiltersClick" />
+                </WrapPanel>
+              </DockPanel>
+            </Border>
+
+            <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+              <Button Content="Olası Kökenleri Tara (Tek Tık)" Classes="success" Margin="0,0,6,6" Click="OnScanCandidatesClick" />
+              <Button Content="Adayları Toplu Onayla" Classes="success" Margin="0,0,6,6" Click="OnBatchApproveHintsClick"
+                      ToolTip.Tip="Listede görünen olası köken adaylarını tek tıkla onaylı FM26 kuyruğuna ekler" />
+              <Button Content="Hızlı 2. Uyruk / Millî Takım" Classes="accent" Margin="0,0,6,6" Click="OnQuickManageClick" />
+              <Button Content="Seçiliyi Araştır" Classes="ghost" Margin="0,0,6,6" Click="OnResearchSelectedClick" />
+              <Button Content="Filtredekileri Araştır" Classes="ghost" Margin="0,0,6,6" Click="OnResearchFilteredClick" />
+              <Button Content="Wikidata" Classes="ghost" Margin="0,0,6,6" Click="OnOpenWikidataClick" />
+              <Button Content="Transfermarkt" Classes="ghost" Margin="0,0,6,6" Click="OnOpenTransfermarktClick" />
+              <Button Content="Kanıt Ekle" Classes="ghost" Margin="0,0,6,6" Click="OnAddEvidenceClick" />
+              <Button Content="Örnek Veri" Classes="ghost" Margin="0,0,6,6" Click="OnLoadSampleClick" />
+              <Button Content="Durdur" Classes="danger" Margin="0,0,6,6" Click="OnStopScanClick" />
+            </WrapPanel>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,Auto,295">
+              <Grid Grid.Column="0" RowDefinitions="*,Auto">
+                <DataGrid x:Name="PlayersGrid" Grid.Row="0"
+                          ItemsSource="{Binding Players}"
+                          SelectedItem="{Binding SelectedPlayer}"
+                          IsReadOnly="True"
+                          CanUserResizeColumns="True"
+                          AutoGenerateColumns="False"
+                          SelectionMode="Extended">
+                  <DataGrid.ContextMenu>
+                    <ContextMenu>
+                      <MenuItem Header="Hızlı 2. Uyruk / Millî Takım" Click="OnQuickManageClick" />
+                      <MenuItem Header="Arka Planda Araştır" Click="OnResearchSelectedClick" />
+                      <Separator />
+                      <MenuItem Header="FM UID Kopyala (Ctrl+C)" Click="OnCopyUidMenuClick" />
+                      <MenuItem Header="Wikidata'da Aç" Click="OnOpenWikidataClick" />
+                      <MenuItem Header="Transfermarkt'ta Aç" Click="OnOpenTransfermarktClick" />
+                    </ContextMenu>
+                  </DataGrid.ContextMenu>
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="FM UID" Binding="{Binding Uid}" Width="96" MinWidth="88" />
+                    <DataGridTextColumn Header="Oyuncu" Binding="{Binding Name}" Width="1.65*" MinWidth="135" />
+                    <DataGridTextColumn Header="Doğum" Binding="{Binding BirthDisplay}" Width="92" MinWidth="84" />
+                    <DataGridTextColumn Header="Vatandaşlık" Binding="{Binding NationsDisplay}" Width="1.45*" MinWidth="115" />
+                    <DataGridTextColumn Header="Olası Köken" Binding="{Binding HeritageHintDisplay}" Width="0.9*" MinWidth="82" />
+                    <DataGridTextColumn Header="A Millî" Binding="{Binding TeamDisplay}" Width="0.95*" MinWidth="80" />
+                    <DataGridTextColumn Header="Maç" Binding="{Binding CapsDisplay}" Width="56" MinWidth="50" />
+                    <DataGridTextColumn Header="Uygunluk" Binding="{Binding EligibilityDisplay}" Width="2.0*" MinWidth="145" />
+                  </DataGrid.Columns>
+                </DataGrid>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,6,0,0">
+                  <Button Content="← Önceki" Classes="ghost" Padding="10,4" FontSize="11.5"
+                          IsEnabled="{Binding CanGoPrev}" Click="OnPrevPageClick" />
+                  <TextBlock Text="{Binding PageLabel}" VerticalAlignment="Center" FontSize="11.5"
+                             Foreground="{DynamicResource TextMuted}" />
+                  <Button Content="Sonraki →" Classes="ghost" Padding="10,4" FontSize="11.5"
+                          IsEnabled="{Binding CanGoNext}" Click="OnNextPageClick" />
+                </StackPanel>
+              </Grid>
+
+              <GridSplitter Grid.Column="1" Width="8" Background="Transparent" ResizeDirection="Columns" />
+
+              <!-- FM26 Scouting Detail Side Panel -->
+              <Border Grid.Column="2" Classes="card" MinWidth="260" Padding="12">
+                <Grid>
+                  <TextBlock Text="Oyuncu kartını ve tek tıkla yönetim seçeneklerini görmek için listeden bir oyuncu seçin."
+                             Foreground="{DynamicResource TextSubtle}" FontSize="12" TextWrapping="Wrap"
+                             VerticalAlignment="Center" HorizontalAlignment="Center" TextAlignment="Center"
+                             IsVisible="{Binding !HasSelectedPlayer}" />
+
+                  <ScrollViewer IsVisible="{Binding HasSelectedPlayer}"
+                                VerticalScrollBarVisibility="Auto"
+                                HorizontalScrollBarVisibility="Disabled">
+                    <Grid RowDefinitions="Auto,*,Auto">
+                      <!-- Top: Centered FM Scouting Profile + Citizenships + Status Cards -->
+                      <StackPanel Grid.Row="0" Spacing="7">
+                        <StackPanel Spacing="4" HorizontalAlignment="Center">
+                          <Border Width="78" Height="78" CornerRadius="39" ClipToBounds="True"
+                                  HorizontalAlignment="Center"
+                                  Background="{DynamicResource AvatarBg}" BorderBrush="{DynamicResource AccentBg}" BorderThickness="2.5">
+                            <Grid>
+                              <TextBlock Text="{Binding SelectedPlayer.Initials}" FontWeight="Bold" FontSize="22"
+                                         Foreground="{DynamicResource AvatarFg}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                         IsVisible="{Binding !HasSelectedPlayerFace}" />
+                              <Image Source="{Binding SelectedPlayerFace}" Stretch="UniformToFill"
+                                     RenderOptions.BitmapInterpolationMode="HighQuality"
+                                     IsVisible="{Binding HasSelectedPlayerFace}" />
+                            </Grid>
+                          </Border>
+                          <TextBlock Text="{Binding SelectedPlayer.Name}" FontSize="14" FontWeight="Bold"
+                                     Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" TextAlignment="Center" />
+                          <TextBlock FontSize="11" Foreground="{DynamicResource TextMuted}" TextAlignment="Center">
+                            <Run Text="FM UID: " />
+                            <Run Text="{Binding SelectedPlayer.Uid}" />
+                            <Run Text=" · " />
+                            <Run Text="{Binding SelectedPlayer.BirthDisplay}" />
+                          </TextBlock>
+                        </StackPanel>
+
+                        <Border Height="1" Background="{DynamicResource DividerLine}" />
+
+                        <StackPanel Spacing="4">
+                          <TextBlock Text="MEVCUT VATANDAŞLIKLAR" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMuted}" />
+                          <ItemsControl ItemsSource="{Binding SelectedPlayerBadges}">
+                            <ItemsControl.ItemsPanel>
+                              <ItemsPanelTemplate>
+                                <WrapPanel />
+                              </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                              <DataTemplate x:DataType="m:NationBadge">
+                                <Border Background="{DynamicResource BadgeBg}" BorderBrush="{DynamicResource BadgeBorder}"
+                                        BorderThickness="1" CornerRadius="5" Padding="7,3" Margin="0,0,5,3">
+                                  <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <Border CornerRadius="2" ClipToBounds="True" Width="20" Height="14" VerticalAlignment="Center"
+                                            IsVisible="{Binding HasFlag}">
+                                      <Image Source="{Binding Flag}" Stretch="UniformToFill"
+                                             RenderOptions.BitmapInterpolationMode="HighQuality" />
+                                    </Border>
+                                    <TextBlock Text="{Binding Code}" FontSize="10" FontWeight="Bold"
+                                               Foreground="{DynamicResource BadgeCodeFg}" VerticalAlignment="Center"
+                                               IsVisible="{Binding !HasFlag}" />
+                                    <TextBlock Text="{Binding Name}" FontSize="11"
+                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" />
+                                  </StackPanel>
+                                </Border>
+                              </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                          </ItemsControl>
+                        </StackPanel>
+
+                        <Border Background="{DynamicResource HintCardBg}" BorderBrush="{DynamicResource HintCardBorder}"
+                                BorderThickness="1" CornerRadius="6" Padding="8"
+                                IsVisible="{Binding SelectedPlayerHasHint}">
+                          <StackPanel Spacing="4">
+                            <TextBlock Text="OLASI EKSİK KÖKEN ADAYI" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource HintTitleFg}" />
+                            <TextBlock Text="{Binding SelectedPlayerHintBanner}" FontSize="11" Foreground="{DynamicResource HintBodyFg}" TextWrapping="Wrap" />
+                            <Button Content="Tek Tıkla 2. Uyruk Ekle &amp; Onayla" Classes="success" Padding="8,4" FontSize="11.5"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                    Click="OnQuickApproveHintClick" />
+                          </StackPanel>
+                        </Border>
+
+                        <Border Background="{DynamicResource SubCardBg}" BorderBrush="{DynamicResource BorderLine}"
+                                BorderThickness="1" CornerRadius="6" Padding="9">
+                          <StackPanel Spacing="3">
+                            <TextBlock Text="MİLLÎ TAKIM DURUMU" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMuted}" />
+                            <TextBlock FontSize="11.5" Foreground="{DynamicResource TextPrimary}">
+                              <Run Text="A Millî Takım: " Foreground="{DynamicResource TextMuted}" />
+                              <Run Text="{Binding SelectedPlayer.TeamDisplay}" />
+                            </TextBlock>
+                            <TextBlock FontSize="11.5" Foreground="{DynamicResource TextPrimary}">
+                              <Run Text="A Millî Maç: " Foreground="{DynamicResource TextMuted}" />
+                              <Run Text="{Binding SelectedPlayer.CapsDisplay}" />
+                            </TextBlock>
+                            <TextBlock Text="{Binding SelectedPlayer.EligibilityDisplay}" FontSize="11"
+                                       Foreground="{DynamicResource InfoAccentFg}" TextWrapping="Wrap" Margin="0,1,0,0" />
+                          </StackPanel>
+                        </Border>
+                      </StackPanel>
+
+                      <!-- Clean flexible spacer -->
+                      <Border Grid.Row="1" MinHeight="6" />
+
+                      <!-- Bottom: Compact Anchored Action Buttons (fits cleanly at all heights) -->
+                      <StackPanel Grid.Row="2" Spacing="5">
+                        <Border Height="1" Background="{DynamicResource DividerLine}" Margin="0,0,0,1" />
+                        <Button Content="Hızlı 2. Uyruk / Millî Takım" Classes="accent" Padding="10,5" FontSize="12" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnQuickManageClick" />
+                        <Grid ColumnDefinitions="*,*">
+                          <Button Grid.Column="0" Content="Araştır" Classes="ghost" Padding="8,5" FontSize="11.5" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,3,0" Click="OnResearchSelectedClick" />
+                          <Button Grid.Column="1" Content="Kanıt Ekle" Classes="ghost" Padding="8,5" FontSize="11.5" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="3,0,0,0" Click="OnAddEvidenceClick" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*">
+                          <Button Grid.Column="0" Content="Wikidata" Classes="ghost" Padding="8,5" FontSize="11.5" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,3,0" Click="OnOpenWikidataClick" />
+                          <Button Grid.Column="1" Content="Transfermarkt" Classes="ghost" Padding="8,5" FontSize="11.5" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="3,0,0,0" Click="OnOpenTransfermarktClick" />
+                        </Grid>
+                      </StackPanel>
+                    </Grid>
+                  </ScrollViewer>
+                </Grid>
+              </Border>
+            </Grid>
+          </Grid>
+        </TabItem>
+
+        <!-- Tab 2: Öneri İnceleme -->
+        <TabItem Header="Öneri İnceleme">
+          <Grid RowDefinitions="Auto,*,Auto" Margin="0,8,0,0">
+            <Border Grid.Row="0" Classes="card" Padding="12,9" Margin="0,0,0,8">
+              <WrapPanel Orientation="Horizontal">
+                <ComboBox ItemsSource="{Binding ReviewFilters}" SelectedItem="{Binding SelectedReviewFilter}" Width="135" Margin="0,0,8,0" />
+                <Button Content="Seçilenleri Onayla" Classes="success" Margin="0,0,6,0" Click="OnApproveSelectedClick" />
+                <Button Content="Tümünü Onayla" Classes="ghost" Margin="0,0,6,0" Click="OnApproveAllClick" />
+                <Button Content="Seçilenleri Reddet" Classes="danger" Margin="0,0,6,0" Click="OnRejectSelectedClick" />
+                <Button Content="Son Kararı Geri Al" Classes="ghost" Margin="0,0,6,0" Click="OnUndoClick" />
+                <Button Content="Kaynağı Aç" Classes="accent" Margin="0,0,6,0" Click="OnOpenSourceClick" />
+                <Button Content="Takım Tercihi Öner" Classes="ghost" Click="OnSuggestTeamClick" />
+              </WrapPanel>
+            </Border>
+
+            <DataGrid x:Name="ReviewsGrid" Grid.Row="1"
+                      ItemsSource="{Binding Reviews}"
+                      SelectedItem="{Binding SelectedReview}"
+                      IsReadOnly="True"
+                      CanUserResizeColumns="True"
+                      AutoGenerateColumns="False"
+                      SelectionMode="Extended">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Durum" Binding="{Binding Status}" Width="105" MinWidth="85" />
+                <DataGridTextColumn Header="Oyuncu" Binding="{Binding PlayerName}" Width="1.2*" MinWidth="135" />
+                <DataGridTextColumn Header="Tür" Binding="{Binding Kind}" Width="115" MinWidth="95" />
+                <DataGridTextColumn Header="Ülke / Federasyon" Binding="{Binding CountryDisplay}" Width="1.0*" MinWidth="120" />
+                <DataGridTextColumn Header="Kaynak Açıklaması" Binding="{Binding Note}" Width="2.5*" MinWidth="220" />
+              </DataGrid.Columns>
+            </DataGrid>
+
+            <Border Grid.Row="2" Classes="card" Padding="12,10" Margin="0,8,0,0">
+              <TextBlock Text="{Binding SelectedReviewDetail}" TextWrapping="Wrap"
+                         Foreground="{DynamicResource TextSecondary}" FontSize="12" />
+            </Border>
+          </Grid>
+        </TabItem>
+
+        <!-- Tab 3: Onaylı Kuyruk / FM26 -->
+        <TabItem Header="Onaylı Kuyruk / FM26">
+          <Grid RowDefinitions="Auto,*" Margin="0,8,0,0">
+            <Border Grid.Row="0" Classes="card" Padding="12,10" Margin="0,0,0,8">
+              <StackPanel Spacing="8">
+                <TextBlock Text="{Binding QueueBanner}" Foreground="{DynamicResource TextSecondary}" FontSize="12" />
+                <TextBlock Text="{Binding LiveReadinessText}" Foreground="{DynamicResource InfoAccentFg}" FontSize="11" TextWrapping="Wrap" />
+                <TextBox Text="{Binding QueueSearchText}" Width="260" HorizontalAlignment="Left"
+                         Watermark="Kuyrukta ara (oyuncu, ülke, UID)..." Padding="8,5" />
+                <WrapPanel>
+                  <Button Content="Canlı Uygulama Yardımcısı (Üstte Sabit)" Classes="accent" Margin="0,0,6,4" Click="OnOpenCompanionClick" />
+                  <Button Content="Editor Data'ya Kaydet" Classes="success" Margin="0,0,6,4" Click="OnSaveToEditorDataClick" />
+                  <Button Content="Pre-Game Editor" Classes="ghost" Margin="0,0,6,4" Click="OnOpenPreGameEditorClick" />
+                  <Button Content="Klasörü Aç" Classes="ghost" Margin="0,0,6,4" Click="OnOpenEditorDataFolderClick" />
+                  <Button Content="Canlı Bağlantı Kontrol" Classes="ghost" Margin="0,0,6,4" Click="OnCheckLiveStatusClick" />
+                  <Button Content="Profil Şablonu Oluştur" Classes="ghost" Margin="0,0,6,4" Click="OnCreateProfileTemplateClick" />
+                  <Button Content="FM26 XML Çıkar" Classes="ghost" Margin="0,0,6,4" Click="OnExportXmlClick" />
+                  <Button Content="CSV Çıkar" Classes="ghost" Margin="0,0,6,4" Click="OnExportCsvClick" />
+                  <Button Content="Uygulandı İşaretle" Classes="ghost" Margin="0,0,6,4" Click="OnMarkAppliedClick" />
+                  <Button Content="Bekliyor Yap" Classes="danger" Margin="0,0,6,4" Click="OnMarkPendingClick" />
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+
+            <DataGrid x:Name="QueueGrid" Grid.Row="1"
+                      ItemsSource="{Binding ApprovedQueue}"
+                      SelectedItem="{Binding SelectedQueueItem}"
+                      IsReadOnly="True"
+                      CanUserResizeColumns="True"
+                      AutoGenerateColumns="False"
+                      SelectionMode="Extended">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="FM UID" Binding="{Binding Uid}" Width="110" MinWidth="96" />
+                <DataGridTextColumn Header="Oyuncu" Binding="{Binding Name}" Width="1.4*" MinWidth="140" />
+                <DataGridTextColumn Header="Doğum" Binding="{Binding Birth}" Width="106" MinWidth="95" />
+                <DataGridTextColumn Header="Tür" Binding="{Binding Kind}" Width="110" MinWidth="90" />
+                <DataGridTextColumn Header="Mevcut Uyruklar" Binding="{Binding CurrentCountriesDisplay}" Width="1.4*" MinWidth="130" />
+                <DataGridTextColumn Header="Hedef Ülke" Binding="{Binding Country}" Width="1.1*" MinWidth="110" />
+                <DataGridTextColumn Header="FM26 Durum" Binding="{Binding StatusDisplay}" Width="1.0*" MinWidth="95" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </Grid>
+        </TabItem>
+
+        <!-- Tab 4: İşlem Günlüğü -->
+        <TabItem Header="İşlem Günlüğü">
+          <DataGrid Grid.Row="0" Margin="0,8,0,0"
+                    ItemsSource="{Binding AuditEntries}"
+                    IsReadOnly="True"
+                    CanUserResizeColumns="True"
+                    AutoGenerateColumns="False">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="UTC" Binding="{Binding At}" Width="165" MinWidth="140" />
+              <DataGridTextColumn Header="İşlem" Binding="{Binding Action}" Width="190" MinWidth="140" />
+              <DataGridTextColumn Header="Ayrıntılar" Binding="{Binding Details}" Width="*" MinWidth="240" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </TabItem>
+      </TabControl>
+    </Grid>
+  </DockPanel>
+</Window>

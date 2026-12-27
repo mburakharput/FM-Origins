@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="FMKokenEditoru.Views.QuickManageWindow"
+        Title="FM Origins · Hızlı 2. Uyruk ve Millî Takım Yönetimi"
+        Icon="/Assets/app-icon.ico"
+        Width="560" Height="500"
+        MinWidth="470" MinHeight="440"
+        WindowStartupLocation="CenterOwner">
+  <Border Classes="card" Margin="14" Padding="18">
+    <Grid RowDefinitions="Auto,*,Auto">
+      <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,10">
+        <TextBlock x:Name="PlayerHeader" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" />
+        <TextBlock x:Name="PlayerMeta" FontSize="12" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" />
+        <TextBlock x:Name="HintText" FontSize="12" Foreground="{DynamicResource HintTitleFg}" TextWrapping="Wrap" IsVisible="False" />
+        <Border Height="1" Background="{DynamicResource DividerLine}" Margin="0,4,0,0" />
+      </StackPanel>
+
+      <StackPanel Grid.Row="1" Spacing="9" VerticalAlignment="Center">
+        <TextBlock Text="Eklenecek Ülke / Millî Takım" FontSize="12" Foreground="{DynamicResource TextSecondary}" />
+        <TextBox x:Name="CountryBox" Watermark="Örn: Türkiye" />
+
+        <CheckBox x:Name="AddCitizenshipCheck" Content="2. / Ek Vatandaşlık olarak doğrudan ONAYLA" IsChecked="True" />
+        <CheckBox x:Name="AddTeamCheck" Content="Millî Takım tercihi olarak da kuyruğa ekle" />
+        <CheckBox x:Name="ReturnFromRetirementCheck"
+                  Content="Millî takımı bırakmışsa geri döndür ve bu takıma uygun yap" />
+
+        <TextBlock Text="Kaynak Bağlantısı (HTTPS)" FontSize="12" Foreground="{DynamicResource TextSecondary}" />
+        <TextBox x:Name="UrlBox" />
+
+        <TextBlock Text="Not / Açıklama" FontSize="12" Foreground="{DynamicResource TextSecondary}" />
+        <TextBox x:Name="NoteBox" />
+
+        <TextBlock x:Name="ErrorText" Foreground="{DynamicResource ErrorFg}" FontSize="12" IsVisible="False" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
+        <Button Content="İptal" Classes="ghost" Click="OnCancelClick" />
+        <Button Content="Tek Tıkla Onayla ve Kuyruğa Ekle" Classes="success" Click="OnSaveClick" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

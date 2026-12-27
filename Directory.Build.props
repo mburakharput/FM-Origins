@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <Company>FM Origins</Company>
+    <Authors>FM Origins Contributors</Authors>
+    <Product>FM Origins</Product>
+    <Copyright>Copyright © 2026 FM Origins</Copyright>
+    <Version>1.8.0</Version>
+    <AssemblyVersion>1.8.0.0</AssemblyVersion>
+    <FileVersion>1.8.0.0</FileVersion>
+    <InformationalVersion>1.8.0</InformationalVersion>
+    <NeutralLanguage>tr-TR</NeutralLanguage>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Deterministic>true</Deterministic>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+publish-out/
+installer/Output/
