@@ -5,7 +5,7 @@
 <h1 align="center">FM Origins</h1>
 
 <p align="center">
-  <strong>Football Manager 26 dual citizenship, heritage discovery and national team eligibility desktop app built with .NET 8 and Avalonia UI for Windows.</strong>
+  <strong>Football Manager 26 / 27 dual citizenship, heritage discovery and national team eligibility desktop app built with .NET 8 and Avalonia UI for Windows.</strong>
 </p>
 
 <p align="center">
@@ -32,13 +32,13 @@
 
 ## Key Features
 
-- **Modern Dual-Theme Desktop UI:** Dark / Light theme (persisted across restarts), responsive layout, resizable side panel, and vector platform logos (**Epic Games** default, Steam, Game Pass).
+- **Modern Dual-Theme & Multi-Version (`FM26` / `FM27`) UI:** Dark / Light theme and **`FM26` / `FM27`** game version selector (both persisted across restarts), responsive layout, resizable side panel, and vector platform logos (**Epic Games** default, Steam, Game Pass).
 - **Broad Import & Drag-and-Drop:** Supports `.csv`, **FM Genie Scout `.txt` / `.html`**, `.xml`, and `.sqlite3` files with automatic encoding detection (`UTF-8`, `UTF-16 LE/BE`, `Windows-1254`).
 - **Fast Search & Pagination for 161k+ Players:** Indexed normalized SQLite columns (`name_norm`, `nations_norm`, `caps`, `is_regen`), one-click **`×`** clear button, **`Ctrl+F`** / **`Esc`** / **`Ctrl+C`** shortcuts, and **`← Prev` / `Next →`** pagination.
 - **Heritage Detection & Multi-Source Research:** Detects likely missing second citizenships from name/surname patterns (e.g. *Ahmet Aslan · Austria → Turkey*); queries **Wikidata**, **EN/TR Wikipedia**, and fallback **Transfermarkt** with a 7-day SQLite cache.
 - **Smart Filters, Real Flags & Facepacks:** **`Eligible for national team`** (dual/multi-nation & 0 caps), **`Real / Generated (Newgen)`** filter, full-database country filter, **200+ country flags** (`FlagService`), and full-resolution **`sortitoutsi` facepack** support (`FacepackService`).
 - **Batch Approval & International Return:** One-click batch approval (`QuickApproveBatch`, with automatic DB backup) and **`Millî takım dönüşü`** support for players retired from international football (`retired_from_international = false`, `clear_international_caps_lock = true`).
-- **FM26 Export & Live Companion:** Pre-Game Editor `.xml` (`Save to Editor Data`), `.json` plan, Excel-ready `.csv`, queue search, and an always-on-top **Live Companion Window**.
+- **FM26 / FM27 Export & Live Companion:** Pre-Game Editor `.xml` (`Save to Editor Data`, automatically targets `Football Manager 26` / `27` and sets `game_version`), `.json` plan, Excel-ready `.csv`, queue search, and an always-on-top **Live Companion Window**. *(Numeric XML version code for FM27 will be verified once released.)*
 
 ---
 

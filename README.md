@@ -5,7 +5,7 @@
 <h1 align="center">FM Origins</h1>
 
 <p align="center">
-  <strong>Windows için .NET 8 ve Avalonia UI ile geliştirilmiş Football Manager 26 çift vatandaşlık, köken keşfi ve millî takım uygunluğu yönetim uygulaması.</strong>
+  <strong>Windows için .NET 8 ve Avalonia UI ile geliştirilmiş Football Manager 26 / 27 çift vatandaşlık, köken keşfi ve millî takım uygunluğu yönetim uygulaması.</strong>
 </p>
 
 <p align="center">
@@ -32,13 +32,13 @@
 
 ## Öne Çıkan Özellikler
 
-- **Modern Çift Tema Masaüstü Arayüzü:** Koyu / Açık tema (tercih kalıcı olarak kaydedilir), responsive düzen, sürüklenebilir yan panel ve **Epic Games / Steam / Game Pass** platform logolu seçim (**Epic Games** varsayılan).
+- **Modern Çift Tema & Çoklu Sürüm (`FM26` / `FM27`) Arayüzü:** Koyu / Açık tema ve **`FM26` / `FM27`** hedef sürüm seçici (ikisi de kalıcı olarak kaydedilir), responsive düzen, sürüklenebilir yan panel ve **Epic Games / Steam / Game Pass** platform logolu seçim (**Epic Games** varsayılan).
 - **Geniş İçe Aktarma & Sürükle-Bırak:** `.csv`, **FM Genie Scout `.txt` / `.html`**, `.xml` ve `.sqlite3` dosyalarını otomatik kodlama algılama (`UTF-8`, `UTF-16 LE/BE`, `Windows-1254`) ile içe alır.
 - **161k+ Oyuncu İçin Hızlı Arama & Sayfalama:** Normalleştirilmiş SQLite indeksleri (`name_norm`, `nations_norm`, `caps`, `is_regen`), **`×`** temizleme düğmesi, **`Ctrl+F`** / **`Esc`** / **`Ctrl+C`** kısayolları ve **`← Önceki` / `Sonraki →`** sayfalama.
 - **Akıllı Köken Tespiti & Çoklu Kaynak Taraması:** İsim/soyadı kalıplarından olası eksik 2. vatandaşlık adaylarını (ör. *Ahmet Aslan · Avusturya → Türkiye*) otomatik işaretler; **Wikidata**, **EN/TR Wikipedia** ve yedek **Transfermarkt** taraması ile 7 günlük SQLite önbelleği sunar.
 - **Özel Filtreler, Gerçek Bayraklar & Yüz Paketi:** **`Millî takım seçebilir`** (çift/çoklu uyruk + 0 maç), **`Gerçek / Yapay (Newgen)`** filtresi, tüm veritabanını kapsayan ülke filtresi, **200+ ülke bayrağı** (`FlagService`) ve tam çözünürlüklü **`sortitoutsi` yüz paketi** (`FacepackService`).
 - **Tek Tıkla Toplu Onay & Millî Takım Dönüşü:** `Adayları Toplu Onayla` (otomatik yedekli) ve millî takımı bırakmış oyuncular için **`Millî takım dönüşü`** (`retired_from_international = false`, `clear_international_caps_lock = true`).
-- **FM26 Dışa Aktarım & Canlı Yardımcı:** FM26 Pre-Game Editor `.xml` (`Editor Data'ya Kaydet`), `.json` plan, Excel uyumlu `.csv`, kuyruk içi arama ve FM26 açıkken üstte sabit duran **Canlı Uygulama Yardımcısı**.
+- **FM26 / FM27 Dışa Aktarım & Canlı Yardımcı:** Pre-Game Editor `.xml` (`Editor Data'ya Kaydet`, seçili sürüme göre `Football Manager 26` / `27` klasörü ve `game_version`), `.json` plan, Excel uyumlu `.csv`, kuyruk içi arama ve oyun açıkken üstte sabit duran **Canlı Uygulama Yardımcısı**. *(FM27 henüz yayımlanmadığı için çıkışta yalnızca XML sayısal sürüm kodu doğrulanacaktır.)*
 
 ---
 
@@ -105,7 +105,7 @@ FM-Origins/
 
 ## Sürüm Özeti
 
-- **1.8.0:** Genie Scout `.txt` / `.html` ve `UTF-16` BOM desteği, SQLite arama indeksleri (`name_norm`, `nations_norm`, `caps`, `is_regen`), sayfalama, `Millî takım seçebilir` & `Gerçek/Yapay` filtreleri, tam ülke listesi, `Millî takım dönüşü` XML aktarımı, `Adayları Toplu Onayla`, `Dosyayı Kaldır`, arama kutusunda `×`, `Ctrl+F`/`Esc`/`Ctrl+C` kısayolları, sağ tık menüsü, 200+ ülke bayrağı, Epic Games varsayılanı, tema kalıcılığı ve sentetik UID çakışma düzeltmesi.
+- **1.8.0:** **`FM26` / `FM27` sürüm seçici** (kalıcı ayar, otomatik klasör/yüz paketi/XML geçişi), `build-windows.ps1` ve manuel `windows-build.yml`, Genie Scout `.txt` / `.html` ve `UTF-16` BOM desteği, SQLite arama indeksleri (`name_norm`, `nations_norm`, `caps`, `is_regen`), sayfalama, `Millî takım seçebilir` & `Gerçek/Yapay` filtreleri, tam ülke listesi, `Millî takım dönüşü` XML aktarımı, `Adayları Toplu Onayla`, `Dosyayı Kaldır`, arama kutusunda `×`, `Ctrl+F`/`Esc`/`Ctrl+C` kısayolları, sağ tık menüsü, 200+ ülke bayrağı, Epic Games varsayılanı, tema kalıcılığı ve sentetik UID çakışma düzeltmesi.
 - **1.7.0:** 161k+ büyük CSV desteği (`Windows-1254`, isteğe bağlı `UID`, `/` uyruk ayırma, `"Soyad, Ad"` dönüşümü), sürükle-bırak ve tema uyumlu Steam/Epic/Xbox logoları.
 - **1.6.0:** Gerçek ülke bayrakları (`FlagService`), tam çözünürlüklü `sortitoutsi` yüz paketi (`FacepackService`) ve kompakt sağ panel.
 - **1.5.0:** Açık / Koyu tema sistemi, responsive düzen ve yeni retro-modern kulüp rozeti logosu.
