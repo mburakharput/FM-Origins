@@ -1,0 +1,344 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FMOrigins.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <!-- Koyu Tema (FM26 Gece) -->
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="AppBg">#0D111C</SolidColorBrush>
+          <SolidColorBrush x:Key="HeaderBg">#090C14</SolidColorBrush>
+          <SolidColorBrush x:Key="CardBg">#151C2C</SolidColorBrush>
+          <SolidColorBrush x:Key="SubCardBg">#101827</SolidColorBrush>
+          <SolidColorBrush x:Key="BorderLine">#26324D</SolidColorBrush>
+          <SolidColorBrush x:Key="DividerLine">#1E293B</SolidColorBrush>
+
+          <SolidColorBrush x:Key="TextPrimary">#F1F5F9</SolidColorBrush>
+          <SolidColorBrush x:Key="TextSecondary">#CBD5E1</SolidColorBrush>
+          <SolidColorBrush x:Key="TextMuted">#94A3B8</SolidColorBrush>
+          <SolidColorBrush x:Key="TextSubtle">#64748B</SolidColorBrush>
+
+          <SolidColorBrush x:Key="AccentBg">#7C3AED</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentHoverBg">#8B5CF6</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentPressedBg">#6D28D9</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentFg">#FFFFFF</SolidColorBrush>
+
+          <SolidColorBrush x:Key="SuccessBg">#10B981</SolidColorBrush>
+          <SolidColorBrush x:Key="SuccessHoverBg">#34D399</SolidColorBrush>
+          <SolidColorBrush x:Key="SuccessPressedBg">#059669</SolidColorBrush>
+          <SolidColorBrush x:Key="SuccessFg">#052E22</SolidColorBrush>
+
+          <SolidColorBrush x:Key="GhostBg">#1B2438</SolidColorBrush>
+          <SolidColorBrush x:Key="GhostHoverBg">#26324D</SolidColorBrush>
+          <SolidColorBrush x:Key="GhostPressedBg">#334155</SolidColorBrush>
+          <SolidColorBrush x:Key="GhostFg">#E2E8F0</SolidColorBrush>
+
+          <SolidColorBrush x:Key="DangerBg">#3B1D26</SolidColorBrush>
+          <SolidColorBrush x:Key="DangerBorder">#5C2634</SolidColorBrush>
+          <SolidColorBrush x:Key="DangerFg">#FCA5A5</SolidColorBrush>
+          <SolidColorBrush x:Key="DangerHoverBg">#EF4444</SolidColorBrush>
+          <SolidColorBrush x:Key="DangerHoverFg">#FFFFFF</SolidColorBrush>
+
+          <SolidColorBrush x:Key="LiveOnBg">#0F2A22</SolidColorBrush>
+          <SolidColorBrush x:Key="LiveOnBorder">#10B981</SolidColorBrush>
+          <SolidColorBrush x:Key="LiveOnFg">#34D399</SolidColorBrush>
+          <SolidColorBrush x:Key="LiveOffBg">#151C2C</SolidColorBrush>
+          <SolidColorBrush x:Key="LiveOffBorder">#26324D</SolidColorBrush>
+          <SolidColorBrush x:Key="LiveOffFg">#94A3B8</SolidColorBrush>
+
+          <SolidColorBrush x:Key="HintCardBg">#1E1B10</SolidColorBrush>
+          <SolidColorBrush x:Key="HintCardBorder">#F59E0B</SolidColorBrush>
+          <SolidColorBrush x:Key="HintTitleFg">#FCD34D</SolidColorBrush>
+          <SolidColorBrush x:Key="HintBodyFg">#FEF3C7</SolidColorBrush>
+
+          <SolidColorBrush x:Key="KpiAmberFg">#FCD34D</SolidColorBrush>
+          <SolidColorBrush x:Key="KpiGreenFg">#34D399</SolidColorBrush>
+          <SolidColorBrush x:Key="InfoAccentFg">#38BDF8</SolidColorBrush>
+          <SolidColorBrush x:Key="WarningFg">#FCD34D</SolidColorBrush>
+          <SolidColorBrush x:Key="ErrorFg">#FCA5A5</SolidColorBrush>
+
+          <SolidColorBrush x:Key="BadgeBg">#1B2438</SolidColorBrush>
+          <SolidColorBrush x:Key="BadgeBorder">#334155</SolidColorBrush>
+          <SolidColorBrush x:Key="BadgeCodeFg">#A78BFA</SolidColorBrush>
+          <SolidColorBrush x:Key="AvatarBg">#2E2559</SolidColorBrush>
+          <SolidColorBrush x:Key="AvatarFg">#F8FAFC</SolidColorBrush>
+
+          <SolidColorBrush x:Key="SteamLogoBrush">#66C0F4</SolidColorBrush>
+          <SolidColorBrush x:Key="EpicLogoBrush">#F1F5F9</SolidColorBrush>
+          <SolidColorBrush x:Key="XboxLogoBrush">#34D399</SolidColorBrush>
+
+          <SolidColorBrush x:Key="GridHeaderBg">#090C14</SolidColorBrush>
+          <SolidColorBrush x:Key="GridHeaderFg">#94A3B8</SolidColorBrush>
+          <SolidColorBrush x:Key="GridRowBg">#151C2C</SolidColorBrush>
+          <SolidColorBrush x:Key="GridRowSelectedBg">#2E2559</SolidColorBrush>
+          <SolidColorBrush x:Key="GridRowHoverBg">#1E2840</SolidColorBrush>
+          <SolidColorBrush x:Key="GridLine">#1E293B</SolidColorBrush>
+        </ResourceDictionary>
+
+        <!-- Açık Tema (Yüksek Kontrast) -->
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="AppBg">#F3F5F9</SolidColorBrush>
+          <SolidColorBrush x:Key="HeaderBg">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="CardBg">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="SubCardBg">#F8FAFC</SolidColorBrush>
+          <SolidColorBrush x:Key="BorderLine">#CBD5E1</SolidColorBrush>
+          <SolidColorBrush x:Key="DividerLine">#E2E8F0</SolidColorBrush>
+
+          <SolidColorBrush x:Key="TextPrimary">#0F172A</SolidColorBrush>
+          <SolidColorBrush x:Key="TextSecondary">#334155</SolidColorBrush>
+          <SolidColorBrush x:Key="TextMuted">#475569</SolidColorBrush>
+          <SolidColorBrush x:Key="TextSubtle">#64748B</SolidColorBrush>
+
+          <SolidColorBrush x:Key="AccentBg">#6D28D9</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentHoverBg">#7C3AED</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentPressedBg">#5B21B6</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentFg">#FFFFFF</SolidColorBrush>
+
+          <SolidColorBrush x:Key="SuccessBg">#059669</SolidColorBrush>
+          <SolidColorBrush x:Key="SuccessHoverBg">#047857</SolidColorBrush>
+          <SolidColorBrush x:Key="SuccessPressedBg">#065F46</SolidColorBrush>
+          <SolidColorBrush x:Key="SuccessFg">#FFFFFF</SolidColorBrush>
+
+          <SolidColorBrush x:Key="GhostBg">#F1F5F9</SolidColorBrush>
+          <SolidColorBrush x:Key="GhostHoverBg">#E2E8F0</SolidColorBrush>
+          <SolidColorBrush x:Key="GhostPressedBg">#CBD5E1</SolidColorBrush>
+          <SolidColorBrush x:Key="GhostFg">#1E293B</SolidColorBrush>
+
+          <SolidColorBrush x:Key="DangerBg">#FEE2E2</SolidColorBrush>
+          <SolidColorBrush x:Key="DangerBorder">#FCA5A5</SolidColorBrush>
+          <SolidColorBrush x:Key="DangerFg">#991B1B</SolidColorBrush>
+          <SolidColorBrush x:Key="DangerHoverBg">#DC2626</SolidColorBrush>
+          <SolidColorBrush x:Key="DangerHoverFg">#FFFFFF</SolidColorBrush>
+
+          <SolidColorBrush x:Key="LiveOnBg">#DCFCE7</SolidColorBrush>
+          <SolidColorBrush x:Key="LiveOnBorder">#16A34A</SolidColorBrush>
+          <SolidColorBrush x:Key="LiveOnFg">#166534</SolidColorBrush>
+          <SolidColorBrush x:Key="LiveOffBg">#F1F5F9</SolidColorBrush>
+          <SolidColorBrush x:Key="LiveOffBorder">#CBD5E1</SolidColorBrush>
+          <SolidColorBrush x:Key="LiveOffFg">#475569</SolidColorBrush>
+
+          <SolidColorBrush x:Key="HintCardBg">#FFFBEB</SolidColorBrush>
+          <SolidColorBrush x:Key="HintCardBorder">#D97706</SolidColorBrush>
+          <SolidColorBrush x:Key="HintTitleFg">#92400E</SolidColorBrush>
+          <SolidColorBrush x:Key="HintBodyFg">#78350F</SolidColorBrush>
+
+          <SolidColorBrush x:Key="KpiAmberFg">#B45309</SolidColorBrush>
+          <SolidColorBrush x:Key="KpiGreenFg">#047857</SolidColorBrush>
+          <SolidColorBrush x:Key="InfoAccentFg">#0369A1</SolidColorBrush>
+          <SolidColorBrush x:Key="WarningFg">#B45309</SolidColorBrush>
+          <SolidColorBrush x:Key="ErrorFg">#B91C1C</SolidColorBrush>
+
+          <SolidColorBrush x:Key="BadgeBg">#EDE9FE</SolidColorBrush>
+          <SolidColorBrush x:Key="BadgeBorder">#C4B5FD</SolidColorBrush>
+          <SolidColorBrush x:Key="BadgeCodeFg">#6D28D9</SolidColorBrush>
+          <SolidColorBrush x:Key="AvatarBg">#EDE9FE</SolidColorBrush>
+          <SolidColorBrush x:Key="AvatarFg">#4C1D95</SolidColorBrush>
+
+          <SolidColorBrush x:Key="SteamLogoBrush">#1D4ED8</SolidColorBrush>
+          <SolidColorBrush x:Key="EpicLogoBrush">#1E293B</SolidColorBrush>
+          <SolidColorBrush x:Key="XboxLogoBrush">#107C10</SolidColorBrush>
+
+          <SolidColorBrush x:Key="GridHeaderBg">#F1F5F9</SolidColorBrush>
+          <SolidColorBrush x:Key="GridHeaderFg">#334155</SolidColorBrush>
+          <SolidColorBrush x:Key="GridRowBg">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="GridRowSelectedBg">#EDE9FE</SolidColorBrush>
+          <SolidColorBrush x:Key="GridRowHoverBg">#F1F5F9</SolidColorBrush>
+          <SolidColorBrush x:Key="GridLine">#E2E8F0</SolidColorBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+
+    <!-- Global Window -->
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{DynamicResource AppBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+      <Setter Property="FontFamily" Value="Inter, Segoe UI, sans-serif" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource CardBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderLine}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+
+    <!-- Accent Button -->
+    <Style Selector="Button.accent">
+      <Setter Property="Background" Value="{DynamicResource AccentBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentFg}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="12,6" />
+    </Style>
+    <Style Selector="Button.accent /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentFg}" />
+    </Style>
+    <Style Selector="Button.accent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentHoverBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentFg}" />
+    </Style>
+    <Style Selector="Button.accent:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentPressedBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentFg}" />
+    </Style>
+
+    <!-- Success Button -->
+    <Style Selector="Button.success">
+      <Setter Property="Background" Value="{DynamicResource SuccessBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource SuccessFg}" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="12,6" />
+    </Style>
+    <Style Selector="Button.success /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SuccessBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource SuccessFg}" />
+    </Style>
+    <Style Selector="Button.success:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SuccessHoverBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource SuccessFg}" />
+    </Style>
+    <Style Selector="Button.success:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SuccessPressedBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource SuccessFg}" />
+    </Style>
+
+    <!-- Danger Button -->
+    <Style Selector="Button.danger">
+      <Setter Property="Background" Value="{DynamicResource DangerBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource DangerFg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource DangerBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="10,6" />
+    </Style>
+    <Style Selector="Button.danger:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource DangerHoverBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource DangerHoverFg}" />
+    </Style>
+
+    <!-- Ghost / Secondary Button -->
+    <Style Selector="Button.ghost">
+      <Setter Property="Background" Value="{DynamicResource GhostBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource GhostFg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderLine}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="10,6" />
+    </Style>
+    <Style Selector="Button.ghost:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GhostHoverBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    </Style>
+    <Style Selector="Button.ghost:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GhostPressedBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    </Style>
+
+    <!-- ComboBox & Dropdowns (theme-matched, no harsh Fluent blue) -->
+    <Style Selector="ComboBox">
+      <Setter Property="Background" Value="{DynamicResource SubCardBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderLine}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="10,5" />
+    </Style>
+    <Style Selector="ComboBox:pointerover /template/ Border#Background">
+      <Setter Property="Background" Value="{DynamicResource GhostHoverBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBg}" />
+    </Style>
+    <Style Selector="ComboBox /template/ Border#PopupBorder">
+      <Setter Property="Background" Value="{DynamicResource CardBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderLine}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="4" />
+    </Style>
+    <Style Selector="ComboBoxItem">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="Padding" Value="9,6" />
+      <Setter Property="Margin" Value="0,1" />
+    </Style>
+    <Style Selector="ComboBoxItem:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GhostHoverBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    </Style>
+    <Style Selector="ComboBoxItem:selected /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GridRowSelectedBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    </Style>
+    <Style Selector="ComboBoxItem:selected:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GridRowSelectedBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    </Style>
+
+    <!-- Tabs -->
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource TextMuted}" />
+      <Setter Property="Padding" Value="14,8" />
+    </Style>
+    <Style Selector="TabItem:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    </Style>
+    <Style Selector="TabItem:selected">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    </Style>
+
+    <!-- DataGrid -->
+    <Style Selector="DataGrid">
+      <Setter Property="Background" Value="{DynamicResource GridRowBg}" />
+      <Setter Property="RowBackground" Value="{DynamicResource GridRowBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderLine}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="GridLinesVisibility" Value="Horizontal" />
+      <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource GridLine}" />
+      <Setter Property="RowHeight" Value="30" />
+      <Setter Property="FontSize" Value="11.5" />
+    </Style>
+    <Style Selector="DataGridColumnHeader">
+      <Setter Property="Background" Value="{DynamicResource GridHeaderBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource GridHeaderFg}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="MinHeight" Value="28" />
+    </Style>
+    <Style Selector="DataGridCell">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+      <Setter Property="FontSize" Value="11.5" />
+      <Setter Property="Padding" Value="7,0" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <!-- Remove individual cell focus box so selection feels like a clean full-row FM table -->
+    <Style Selector="DataGridCell:current /template/ Rectangle#CurrencyVisual">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="DataGridCell:focus /template/ Grid#FocusVisual">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="DataGridRow:pointerover /template/ Rectangle#BackgroundRectangle">
+      <Setter Property="Fill" Value="{DynamicResource GridRowHoverBg}" />
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="DataGridRow:selected /template/ Rectangle#BackgroundRectangle">
+      <Setter Property="Fill" Value="{DynamicResource GridRowSelectedBg}" />
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="DataGridRow:selected">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    </Style>
+  </Application.Styles>
+</Application>

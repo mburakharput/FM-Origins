@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/FMKokenEditoru/Assets/app-logo.png" alt="FM Origins Logo" width="96" height="96" />
+  <img src="src/FMOrigins/Assets/app-logo.png" alt="FM Origins Logo" width="96" height="96" />
 </p>
 
 <h1 align="center">FM Origins</h1>
@@ -58,11 +58,11 @@ git clone https://github.com/mburakharput/fm-origins.git
 cd fm-origins
 
 # Bağımlılıkları geri yükleyin ve testleri çalıştırın
-dotnet restore FMKokenEditoru.sln
-dotnet test FMKokenEditoru.sln
+dotnet restore FMOrigins.sln
+dotnet test FMOrigins.sln
 
 # Uygulamayı geliştirme modunda başlatın
-dotnet run --project src\FMKokenEditoru\FMKokenEditoru.csproj
+dotnet run --project src\FMOrigins\FMOrigins.csproj
 
 # Tek dosya Release EXE (Windows x64) derleyin
 powershell -ExecutionPolicy Bypass -File .\scripts\publish-win-x64.ps1
@@ -74,18 +74,18 @@ powershell -ExecutionPolicy Bypass -File .\scripts\publish-win-x64.ps1
 
 ```text
 fm-origins/
-├── src/FMKokenEditoru/          # .NET 8 + Avalonia UI 11 masaüstü uygulaması
+├── src/FMOrigins/          # .NET 8 + Avalonia UI 11 masaüstü uygulaması
 │   ├── Assets/                  # Uygulama logosu ve çok çözünürlüklü simge
 │   ├── Models/                  # Oyuncu, kanıt, inceleme ve platform modelleri
 │   ├── Services/                # CSV/TXT/HTML, SQLite, Wikidata/Transfermarkt, FM26 köprüsü, bayrak & yüz paketi
 │   ├── ViewModels/              # MVVM görünüm modelleri
 │   └── Views/                   # Ana pencere ve yardımcı diyaloglar
-├── tests/FMKokenEditoru.Tests/  # xUnit birim testleri (11/11)
+├── tests/FMOrigins.Tests/  # xUnit birim testleri (11/11)
 ├── installer/                   # Inno Setup Windows kurulum betiği
 ├── scripts/                     # Windows x64 yayın betiği
 ├── .github/workflows/           # CI ve sürüm iş akışları
 ├── Directory.Build.props        # Merkezi sürüm ve güvenli derleme ayarları
-├── FMKokenEditoru.sln
+├── FMOrigins.sln
 ├── README.md
 └── LICENSE
 ```
@@ -95,11 +95,11 @@ fm-origins/
 ## Güvenlik ve Gizlilik
 
 - **Desteklenen Sürüm:** `1.8.x` (aktif destek).
-- **Yerel Öncelikli Depolama:** Oyuncu listeleri, onay kararları ve işlem günlükleri yalnızca kullanıcının cihazında (`%LOCALAPPDATA%\FM Koken Editoru`) saklanır.
+- **Yerel Öncelikli Depolama:** Oyuncu listeleri, onay kararları ve işlem günlükleri yalnızca kullanıcının cihazında (`%LOCALAPPDATA%\FM Origins`) saklanır.
 - **Yalnızca HTTPS & Anti-Bot Saygısı:** Harici kaynaklar (Wikidata, Wikipedia, Transfermarkt, FIFA) ve kullanıcı URL'leri `https://` ile doğrulanır; erişim kısıtı veya bot doğrulaması atlanmaya çalışılmaz.
 - **Güvenli Derleme:** `Directory.Build.props` içinde `NuGetAudit` (`all` / `low`) ve `Deterministic` derleme etkindir.
 - **Oyun Belleğine Müdahale Yok:** Çalışan FM26 sürecinin belleğine (RAM) doğrulanmamış yazma yapılmaz; resmi Pre-Game Editor XML çıktısı ve üstte sabit yardımcı pencere kullanılır.
-- **Katkı & Bildirim:** Değişiklik göndermeden önce `dotnet test FMKokenEditoru.sln` çalıştırın; güvenlik açığı için herkese açık issue yerine GitHub Security Advisories üzerinden özel bildirim gönderin.
+- **Katkı & Bildirim:** Değişiklik göndermeden önce `dotnet test FMOrigins.sln` çalıştırın; güvenlik açığı için herkese açık issue yerine GitHub Security Advisories üzerinden özel bildirim gönderin.
 
 ---
 

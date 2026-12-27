@@ -1,11 +1,11 @@
-﻿param(
+param(
     [string]$Configuration = "Release",
     [string]$Runtime = "win-x64"
 )
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
-$project = Join-Path $root "src\FMKokenEditoru\FMKokenEditoru.csproj"
+$project = Join-Path $root "src\FMOrigins\FMOrigins.csproj"
 $outDir = Join-Path $root "publish-out\$Runtime"
 
 dotnet publish $project `

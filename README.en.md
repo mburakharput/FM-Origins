@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/FMKokenEditoru/Assets/app-logo.png" alt="FM Origins Logo" width="96" height="96" />
+  <img src="src/FMOrigins/Assets/app-logo.png" alt="FM Origins Logo" width="96" height="96" />
 </p>
 
 <h1 align="center">FM Origins</h1>
@@ -58,11 +58,11 @@ git clone https://github.com/mburakharput/fm-origins.git
 cd fm-origins
 
 # Restore dependencies and run unit tests
-dotnet restore FMKokenEditoru.sln
-dotnet test FMKokenEditoru.sln
+dotnet restore FMOrigins.sln
+dotnet test FMOrigins.sln
 
 # Run in development mode
-dotnet run --project src\FMKokenEditoru\FMKokenEditoru.csproj
+dotnet run --project src\FMOrigins\FMOrigins.csproj
 
 # Publish single-file Windows x64 Release EXE
 powershell -ExecutionPolicy Bypass -File .\scripts\publish-win-x64.ps1
@@ -74,18 +74,18 @@ powershell -ExecutionPolicy Bypass -File .\scripts\publish-win-x64.ps1
 
 ```text
 fm-origins/
-├── src/FMKokenEditoru/          # .NET 8 + Avalonia UI 11 desktop application
+├── src/FMOrigins/          # .NET 8 + Avalonia UI 11 desktop application
 │   ├── Assets/                  # App logo and multi-resolution icon
 │   ├── Models/                  # Player, evidence, review & platform models
 │   ├── Services/                # CSV/TXT/HTML, SQLite, Wikidata/Transfermarkt, FM26 bridge, flags & facepacks
 │   ├── ViewModels/              # MVVM view models
 │   └── Views/                   # Main window and helper dialogs
-├── tests/FMKokenEditoru.Tests/  # xUnit unit tests (11/11)
+├── tests/FMOrigins.Tests/  # xUnit unit tests (11/11)
 ├── installer/                   # Inno Setup Windows installer script
 ├── scripts/                     # Windows x64 publish script
 ├── .github/workflows/           # CI and release workflows
 ├── Directory.Build.props        # Central versioning and safe build settings
-├── FMKokenEditoru.sln
+├── FMOrigins.sln
 ├── README.md                    # Turkish documentation
 ├── README.en.md                 # English documentation
 └── LICENSE
@@ -96,7 +96,7 @@ fm-origins/
 ## Security & Privacy
 
 - **Supported Version:** `1.8.x` (actively maintained).
-- **Local-First Storage:** Player lists, approval decisions, and audit logs are stored locally in `%LOCALAPPDATA%\FM Koken Editoru`.
+- **Local-First Storage:** Player lists, approval decisions, and audit logs are stored locally in `%LOCALAPPDATA%\FM Origins`.
 - **HTTPS Only & Anti-Bot Compliance:** External sources (Wikidata, Wikipedia, Transfermarkt, FIFA) and user-supplied URLs require `https://`; rate limits and bot checks are never bypassed.
 - **Safe Build:** `NuGetAudit` (`all` / `low`) and `Deterministic` builds are enabled in `Directory.Build.props`.
 - **No Unverified RAM Writes:** Direct memory writes to running FM26 processes remain locked; the app uses official Pre-Game Editor XML exports and the always-on-top Live Companion workflow.
