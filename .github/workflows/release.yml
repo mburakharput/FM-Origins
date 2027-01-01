@@ -37,7 +37,7 @@ jobs:
           $hash = (Get-FileHash -LiteralPath FM-Origins-win-x64.zip -Algorithm SHA256).Hash
           "$hash  FM-Origins-win-x64.zip" | Out-File -LiteralPath SHA256SUMS.txt -Encoding ascii
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             FM-Origins-win-x64.zip
